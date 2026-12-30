@@ -10,10 +10,11 @@ export const metadata: Metadata = pageMetadata({
   noindex: true,
 });
 
-export default function WelcomePage({ searchParams }: { searchParams?: { next?: string } }) {
+export default async function WelcomePage({ searchParams }: { searchParams?: Promise<{ next?: string }> }) {
+  const query = await searchParams;
   return (
     <AuthShell title="Welcome to Sparkthunder" intro="Your worlds. One identity.">
-      <WelcomeForm next={searchParams?.next} />
+      <WelcomeForm next={query?.next} />
     </AuthShell>
   );
 }

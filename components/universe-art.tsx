@@ -133,7 +133,7 @@ function Gala() {
   );
 }
 
-const ART: Record<string, () => JSX.Element> = {
+const ART: Record<string, () => React.JSX.Element> = {
   knightverge: Knightverge,
   'knightverge-legacy': Legacy,
   'occult-inc': Occult,

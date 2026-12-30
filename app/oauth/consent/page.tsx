@@ -10,14 +10,15 @@ export const metadata: Metadata = pageMetadata({
   noindex: true,
 });
 
-export default function ConsentPage({ searchParams }: { searchParams?: { authorization_id?: string } }) {
+export default async function ConsentPage({ searchParams }: { searchParams?: Promise<{ authorization_id?: string }> }) {
+  const query = await searchParams;
   return (
     <AuthShell
       title="Approve sign-in"
       popupHideHeading
       intro="A Sparkthunder site is asking to sign you in with your MySparkthunder account."
     >
-      <ConsentView authorizationId={searchParams?.authorization_id ?? ''} />
+      <ConsentView authorizationId={query?.authorization_id ?? ''} />
     </AuthShell>
   );
 }

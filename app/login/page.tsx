@@ -11,7 +11,8 @@ export const metadata: Metadata = pageMetadata({
   noindex: true,
 });
 
-export default function LoginPage({ searchParams }: { searchParams?: { next?: string } }) {
+export default async function LoginPage({ searchParams }: { searchParams?: Promise<{ next?: string }> }) {
+  const query = await searchParams;
   return (
     <AuthShell
       title="Sign in"
@@ -27,7 +28,7 @@ export default function LoginPage({ searchParams }: { searchParams?: { next?: st
         </>
       }
     >
-      <LoginForm next={searchParams?.next} />
+      <LoginForm next={query?.next} />
     </AuthShell>
   );
 }

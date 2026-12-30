@@ -14,8 +14,9 @@ export function generateStaticParams() {
   return UNIVERSES.map((u) => ({ slug: u.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const u = findUniverse(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const u = findUniverse(slug);
   if (!u) return {};
   const live = u.status === 'live';
   return pageMetadata({
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   });
 }
 
-export default function UniversePage({ params }: { params: { slug: string } }) {
-  const u = findUniverse(params.slug);
+export default async function UniversePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const u = findUniverse(slug);
   if (!u) notFound();
   const live = u.status === 'live' && u.url;
   const trail = [

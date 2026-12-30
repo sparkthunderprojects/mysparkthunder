@@ -1,8 +1,9 @@
 import { ImageResponse } from 'next/og';
 import { OG_CARDS } from '@/lib/og';
 
-export function GET(_req: Request, { params }: { params: { key: string } }) {
-  const card = OG_CARDS[params.key] ?? OG_CARDS.default;
+export async function GET(_req: Request, { params }: { params: Promise<{ key: string }> }) {
+  const { key } = await params;
+  const card = OG_CARDS[key] ?? OG_CARDS.default;
   return new ImageResponse(
     (
       <div
