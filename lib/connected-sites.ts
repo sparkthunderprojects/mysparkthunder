@@ -57,7 +57,7 @@ export const CONNECTED_SITES: ConnectedSite[] = [
     name: 'Sparkthunder Shop',
     url: 'https://sparkthunder.shop',
     description: 'The shop for every Sparkthunder universe.',
-    status: 'coming-soon',
+    status: 'available',
     accent: '#4FB3D9',
   },
   {
