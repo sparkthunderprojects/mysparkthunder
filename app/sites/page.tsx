@@ -16,14 +16,15 @@ export const metadata: Metadata = pageMetadata({
 
 export default function SitesPage() {
   const trail = [{ name: 'Sites you can sign in to', path: '/sites' }];
+  // Only sites where the button is live are shown. Sites marked 'coming-soon'
+  // stay in lib/connected-sites.ts and appear here once set to 'available'.
   const available = CONNECTED_SITES.filter((s) => s.status === 'available');
-  const soon = CONNECTED_SITES.filter((s) => s.status === 'coming-soon');
 
   const listLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Sites you can sign in to with MySparkthunder',
-    itemListElement: CONNECTED_SITES.map((site, index) => ({
+    itemListElement: available.map((site, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: site.name,
@@ -47,19 +48,6 @@ export default function SitesPage() {
           </h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {available.map((site) => (
-              <SiteCard key={site.slug} site={site} />
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {soon.length > 0 && (
-        <section aria-labelledby="soon-heading" className={available.length > 0 ? 'mt-14' : undefined}>
-          <h2 id="soon-heading" className="mb-5 text-2xl font-semibold">
-            Coming soon
-          </h2>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {soon.map((site) => (
               <SiteCard key={site.slug} site={site} />
             ))}
           </ul>
@@ -98,7 +86,6 @@ export default function SitesPage() {
 }
 
 function SiteCard({ site }: { site: (typeof CONNECTED_SITES)[number] }) {
-  const live = site.status === 'available';
   return (
     <li className="poster-wrap" style={{ '--accent': site.accent } as CSSProperties}>
       <div className="frame h-full">
@@ -109,12 +96,12 @@ function SiteCard({ site }: { site: (typeof CONNECTED_SITES)[number] }) {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full"
                 style={{
-                  background: live ? site.accent : 'transparent',
+                  background: site.accent,
                   border: `1.5px solid ${site.accent}`,
-                  boxShadow: live ? `0 0 12px ${site.accent}` : undefined,
+                  boxShadow: `0 0 12px ${site.accent}`,
                 }}
               />
-              <span className={live ? 'text-bone' : 'text-dim'}>{live ? 'Sign in available' : 'Coming soon'}</span>
+              <span className="text-bone">Sign in available</span>
             </p>
             <h3 className="mt-5 flex h-28 items-center">
               {site.logo ? (
@@ -134,25 +121,10 @@ function SiteCard({ site }: { site: (typeof CONNECTED_SITES)[number] }) {
             <p className="mt-4 text-sm leading-relaxed text-bone/75">{site.description}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            {live && site.url ? (
+            {site.url && (
               <ButtonLink href={site.url} className="px-4 py-2.5">
                 Go to {siteHost(site.url)}
               </ButtonLink>
-            ) : (
-              <span
-                aria-disabled="true"
-                className="inline-flex cursor-not-allowed items-center rounded border border-bone/15 px-4 py-2.5 text-sm font-bold tracking-wide text-dim"
-              >
-                Sign-in opens soon
-              </span>
-            )}
-            {!live && site.url && (
-              <a
-                href={site.url}
-                className="text-sm font-semibold text-bone/80 underline-offset-4 hover:text-volt hover:underline"
-              >
-                Visit {siteHost(site.url)}
-              </a>
             )}
           </div>
         </div>
