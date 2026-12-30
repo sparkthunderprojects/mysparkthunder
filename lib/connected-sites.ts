@@ -48,7 +48,7 @@ export const CONNECTED_SITES: ConnectedSite[] = [
     name: 'Roll Combat',
     url: 'https://rollcombat.com',
     description: 'The home of our tabletop roleplaying games.',
-    status: 'coming-soon',
+    status: 'available',
     accent: '#D2475F',
     logo: { src: '/universes/roll-combat-logo.png', width: 801, height: 635 },
   },

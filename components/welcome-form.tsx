@@ -66,9 +66,9 @@ export default function WelcomeForm({ next }: { next?: string }) {
         </Notice>
       )}
       <p className="leading-relaxed text-dim">
-        Your Sparkthunder ID is one account you can use on participating Sparkthunder sites, such as Knightverge and
-        Knightverge Legacy. We keep your name and email with the account so each site can recognise you. Each site
-        keeps its own saved content, such as favourites and campaigns.
+        Your Sparkthunder ID is one account you can use on participating Sparkthunder sites, such as Knightverge,
+        Knightverge Legacy and Roll Combat. We keep your name and email with the account so each site can recognise
+        you. Each site keeps its own saved content, such as favourites and campaigns.
       </p>
 
       <label className="flex items-start gap-3 text-sm leading-relaxed">
