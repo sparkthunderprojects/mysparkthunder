@@ -67,7 +67,7 @@ export default function WelcomeForm({ next }: { next?: string }) {
       )}
       <p className="leading-relaxed text-dim">
         Your Sparkthunder ID is one account you can use on participating Sparkthunder sites, such as Knightverge,
-        Knightverge Legacy and Roll Combat. We keep your name and email with the account so each site can recognise
+        Knightverge Legacy, Roll Combat and Occult Inc. We keep your name and email with the account so each site can recognise
         you. Each site keeps its own saved content, such as favourites and campaigns.
       </p>
 
